@@ -230,4 +230,25 @@ public final class JerseyAutoConfiguration implements ServletContextAware {
 
 	}
 
+	@Configuration(proxyBeanMethods = false)
+	@ConditionalOnClass(com.fasterxml.jackson.jakarta.rs.xml.JacksonJaxbXMLProvider.class)
+	@ConditionalOnSingleCandidate(tools.jackson.dataformat.xml.XmlMapper.class)
+	static class JacksonJaxbXMLProviderConfiguration {
+
+		@Bean
+		@ConditionalOnMissingBean
+		com.fasterxml.jackson.jakarta.rs.xml.JacksonJaxbXMLProvider jacksonJaxbXMLProvider(
+				tools.jackson.dataformat.xml.XmlMapper xmlMapper) {
+			return new com.fasterxml.jackson.jakarta.rs.xml.JacksonJaxbXMLProvider(xmlMapper,
+					com.fasterxml.jackson.jakarta.rs.xml.JacksonJaxbXMLProvider.DEFAULT_ANNOTATIONS);
+		}
+
+		@Bean
+		ResourceConfigCustomizer jacksonJaxbXMLProviderResourceConfigCustomizer(
+				com.fasterxml.jackson.jakarta.rs.xml.JacksonJaxbXMLProvider jacksonJaxbXMLProvider) {
+			return (ResourceConfig config) -> config.register(jacksonJaxbXMLProvider);
+		}
+
+	}
+
 }

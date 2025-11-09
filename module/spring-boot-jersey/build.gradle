@@ -40,9 +40,11 @@ dependencies {
 	optional(project(":core:spring-boot-autoconfigure"))
 	optional(project(":module:spring-boot-actuator-autoconfigure"))
 	optional(project(":module:spring-boot-health"))
+	optional(project(":module:spring-boot-jackson"))
 	optional(project(":module:spring-boot-jackson2"))
 	optional(project(":module:spring-boot-micrometer-metrics"))
 	optional(project(":module:spring-boot-micrometer-observation"))
+	optional("com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-xml-provider")
 	optional("io.projectreactor:reactor-core")
 	optional("org.glassfish.jersey.ext:jersey-micrometer")
 
